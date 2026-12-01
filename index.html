@@ -576,7 +576,7 @@ footer.foot a:hover{color:var(--accent)}
     <div class="packages">
       <article class="package">
         <span class="eyebrow">Pakiet</span><h3>Magiczny weekend</h3><span class="price num">3700 zł</span>
-        <ul><li>do 12 osób, piątek – niedziela</li><li>wcześniejszy przyjazd od 14:00, późniejszy wyjazd do 14:00</li><li>balia, sprzątanie i 2 godziny sauny w cenie</li><li>przedłużenie o 1 dzień 599 zł, o 2 dni 999 zł</li><li>poza czerwcem, lipcem, sierpniem i świętami</li></ul>
+        <ul><li>do 12 osób, piątek – niedziela</li><li>wcześniejszy przyjazd od 14:00, późniejszy wyjazd do 14:00</li><li>balia, sprzątanie i 2 godziny sauny w cenie</li><li>przedłużenie o 1 dzień 700 zł, o 2 dni 1400 zł</li><li>poza czerwcem, lipcem, sierpniem i świętami</li></ul>
       </article>
       <article class="package">
         <span class="eyebrow">Pakiet</span><h3>Turnusy wakacyjne 2027</h3><span class="price num">8000 zł / 7 dni</span>
@@ -976,7 +976,7 @@ function calc(){
     let c=Math.max(0,st.balia-incl.balia)*300+Math.max(0,st.sauna-incl.sauna)*SP()+Math.max(0,st.ogn-incl.ogn)*60+st.tent*60*st.tentN+st.pets*100+(PRICES.glamp3?PRICES.glamp3*st.g3:0)+(PRICES.glamp4?PRICES.glamp4*st.g4:0)+Math.max(0,st.guests-(incl.guests||10))*100*st.xgN+(st.umb?200:0);
     if(!incl.early&&st.early)c+=120; if(!incl.early&&st.late)c+=120; return c};
   if(a.getDay()===5&&nights>=2&&nights<=4&&!junAug&&!anyHol&&st.guests<=12){
-    const base=nights===2?3700:nights===3?3700+599:3700+999;
+    const base=nights===2?3700:nights===3?3700+700:3700+1400;
     packs.push({n:'Magiczny weekend'+(nights>2?` + ${nights-2} ${nights===3?'dzień':'dni'}`:''),p:base+extrasCost({balia:1,sauna:2,ogn:0,early:true,guests:12})});
   }
   if(nights===7&&allJunSep&&st.guests<=10){packs.push({n:'Turnus wakacyjny 7 dni',p:8000+extrasCost({balia:1,sauna:6,ogn:3,early:false})})}

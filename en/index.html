@@ -577,7 +577,7 @@ footer.foot a:hover{color:var(--accent)}
     <div class="packages">
       <article class="package">
         <span class="eyebrow">Package</span><h3>Magical Weekend</h3><span class="price num">925 €</span>
-        <ul><li>up to 12 people, Friday – Sunday</li><li>early arrival from 2 pm, late departure until 2 pm</li><li>hot tub, cleaning and 2 hours of sauna included</li><li>extra day 149.75 €, two extra days 249.75 €</li><li>not in June, July, August or on public holidays</li></ul>
+        <ul><li>up to 12 people, Friday – Sunday</li><li>early arrival from 2 pm, late departure until 2 pm</li><li>hot tub, cleaning and 2 hours of sauna included</li><li>extra day 175 €, two extra days 350 €</li><li>not in June, July, August or on public holidays</li></ul>
       </article>
       <article class="package">
         <span class="eyebrow">Package</span><h3>Summer weeks 2027</h3><span class="price num">2000 € / 7 days</span>
@@ -977,7 +977,7 @@ function calc(){
     let c=Math.max(0,st.balia-incl.balia)*300+Math.max(0,st.sauna-incl.sauna)*SP()+Math.max(0,st.ogn-incl.ogn)*60+st.tent*60*st.tentN+st.pets*100+(PRICES.glamp3?PRICES.glamp3*st.g3:0)+(PRICES.glamp4?PRICES.glamp4*st.g4:0)+Math.max(0,st.guests-(incl.guests||10))*100*st.xgN+(st.umb?200:0);
     if(!incl.early&&st.early)c+=120; if(!incl.early&&st.late)c+=120; return c};
   if(a.getDay()===5&&nights>=2&&nights<=4&&!junAug&&!anyHol&&st.guests<=12){
-    const base=nights===2?3700:nights===3?3700+599:3700+999;
+    const base=nights===2?3700:nights===3?3700+700:3700+1400;
     packs.push({n:'Magical Weekend'+(nights>2?` + ${nights-2} ${nights===3?'day':'days'}`:''),p:base+extrasCost({balia:1,sauna:2,ogn:0,early:true,guests:12})});
   }
   if(nights===7&&allJunSep&&st.guests<=10){packs.push({n:'Summer week, 7 days',p:8000+extrasCost({balia:1,sauna:6,ogn:3,early:false})})}
